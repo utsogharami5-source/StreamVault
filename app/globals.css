@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-primary: #0a84ff;
+  --color-primary-dark: #0076f4;
+  --color-secondary: #30d158;
+  --color-accent: #ff453a;
+  --color-card: rgba(28, 28, 30, 0.45);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html, body {
+    background-color: #000000;
+    @apply text-white antialiased selection:bg-primary/20;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Compact Text", system-ui, sans-serif;
+    min-height: 100%;
+  }
+}
+
+.glass-card {
+  @apply bg-card backdrop-blur-3xl border border-card-border rounded-[24px] shadow-2xl shadow-black/50;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-[#0a84ff] via-[#5e5ce6] to-[#bf5af2];
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 50% 30%, rgba(10, 132, 255, 0.12) 0%, rgba(0, 0, 0, 0) 80%);
+}
+
+.glow {
+  box-shadow: 0 0 40px rgba(10, 132, 255, 0.25);
+}
+
+.btn-primary {
+  @apply bg-linear-to-b from-[#0a84ff] to-[#007aff] hover:from-[#3399ff] hover:to-[#0a84ff] text-white font-semibold transition-all shadow-md shadow-primary/10 rounded-xl;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-in {
+  animation: slideInFromRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Siri-like Ambient Glow Orbs Keyframes */
+@keyframes floatOrb1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes floatOrb2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1.05);
+  }
+  50% {
+    transform: translate(-40px, 40px) scale(0.9);
+  }
+}
+
+@keyframes floatOrb3 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.95);
+  }
+  40% {
+    transform: translate(50px, 30px) scale(1.15);
+  }
+}
+
+.siri-orb-1 {
+  animation: floatOrb1 20s infinite ease-in-out;
+}
+.siri-orb-2 {
+  animation: floatOrb2 25s infinite ease-in-out;
+}
+.siri-orb-3 {
+  animation: floatOrb3 22s infinite ease-in-out;
+}
